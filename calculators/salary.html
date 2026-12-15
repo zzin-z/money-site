@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 연봉·월급 실수령액 계산기 (4대보험·소득세 공제) | 월급노트</title>
+<meta name="description" content="2027년 국민연금 5%, 건강보험 3.595%, 장기요양 13.90%를 반영한 연봉·월급 실수령액 계산기. 비과세 식대 20만 원과 부양가족 수를 넣으면 4대보험·소득세 공제 내역까지 항목별로 보여줍니다.">
+<link rel="canonical" href="https://wolgeup.com/calculators/salary.html">
+<meta name="theme-color" content="#F8FAFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급노트">
+<meta property="og:title" content="2027 연봉·월급 실수령액 계산기 | 월급노트">
+<meta property="og:description" content="연봉만 넣으면 4대보험과 소득세를 항목별로 계산해 월 실수령액을 보여줍니다. 2027년 요율 반영.">
+<meta property="og:url" content="https://wolgeup.com/calculators/salary.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- Google AdSense: 승인 후 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 연봉·월급 실수령액 계산기",
+  "url": "https://wolgeup.com/calculators/salary.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "연봉 또는 월급을 입력하면 2027년 4대보험 요율과 소득세를 반영해 월 실수령액과 공제 내역을 계산합니다."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark" aria-hidden="true">₩</span>
+      <span>월급노트<small>2027 돈 계산기</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="salary.html" aria-current="page">실수령액 계산기</a></li>
+        <li><a href="hourly.html">시급·주휴수당</a></li>
+        <li><a href="savings.html">예금·적금 이자</a></li>
+        <li><a href="../guides/2027-salary-table.html">가이드</a></li>
+        <li><a href="../about.html">소개</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>/</span>연봉·월급 실수령액 계산기</nav>
+    <h1>2027 연봉·월급 실수령액 계산기</h1>
+    <p class="lead" style="max-width:40em">연봉이나 월급을 넣으면 국민연금·건강보험·장기요양보험·고용보험과 소득세·지방소득세를 항목별로 계산합니다. 2027년 인상 요율(국민연금 5%)이 기본 적용됩니다.</p>
+  </div>
+
+  <div class="wrap calc-layout">
+    <section class="card" aria-label="계산 조건 입력">
+      <div class="field">
+        <span style="display:block;font-size:.86rem;font-weight:700;margin-bottom:7px;color:var(--ink-soft)">기준 연도</span>
+        <div class="segmented" role="group" aria-label="기준 연도 선택">
+          <button type="button" data-year="2026" aria-pressed="false">2026년</button>
+          <button type="button" data-year="2027" aria-pressed="true">2027년 <span style="font-weight:600;font-size:.72rem">(기본)</span></button>
+        </div>
+        <span class="hint" id="year-hint">2027년 요율: 국민연금 5.0% · 건강보험 3.595% · 장기요양 건보료의 13.90% · 고용보험 0.9%</span>
+      </div>
+
+      <div class="field">
+        <span style="display:block;font-size:.86rem;font-weight:700;margin-bottom:7px;color:var(--ink-soft)">입력 기준</span>
+        <div class="segmented" role="group" aria-label="입력 기준 선택">
+          <button type="button" data-mode="annual" aria-pressed="true">연봉으로 계산</button>
+          <button type="button" data-mode="monthly" aria-pressed="false">월급으로 계산</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="amount" id="amount-label">연봉 (세전)</label>
+        <div class="input-row">
+          <input type="text" id="amount" inputmode="numeric" value="40,000,000" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <div class="chips" id="amount-chips">
+          <button class="chip" type="button" data-amount="30000000">3,000만</button>
+          <button class="chip" type="button" data-amount="40000000">4,000만</button>
+          <button class="chip" type="button" data-amount="50000000">5,000만</button>
+          <button class="chip" type="button" data-amount="60000000">6,000만</button>
+          <button class="chip" type="button" data-amount="80000000">8,000만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="deps">부양가족 수 (본인 포함)</label>
+        <select id="deps">
+          <option value="1" selected>1명 (본인만)</option>
+          <option value="2">2명</option>
+          <option value="3">3명</option>
+          <option value="4">4명</option>
+          <option value="5">5명</option>
+          <option value="6">6명</option>
+        </select>
+        <span class="hint">기본공제 1명당 연 150만 원. 배우자·자녀·부양父母를 포함해 세어 주세요.</span>
+      </div>
+
+      <div class="field">
+        <label for="nontax">월 비과세액 (식대 등)</label>
+        <div class="input-row">
+          <input type="text" id="nontax" inputmode="numeric" value="200,000" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <span class="hint">식대 비과세 한도는 월 20만 원입니다. 비과세가 없으면 0을 입력하세요.</span>
+      </div>
+
+      <div class="field">
+        <label class="check" for="employ-up">
+          <input type="checkbox" id="employ-up">
+          <span>2027년 고용보험 인상안 반영 (근로자 0.9% → 1.0%)<span class="hint" style="font-weight:500">정부 개편안이 국회를 통과하면 2027년부터 적용됩니다. 2026년 12월 기준 법령상 요율은 0.9%입니다.</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section aria-label="계산 결과">
+      <div class="result-card">
+        <p class="result-label" id="res-label">월 실수령액</p>
+        <p class="result-value" id="res-main">0<small>원</small></p>
+        <p class="result-sub" id="res-sub">값을 입력하면 바로 계산됩니다.</p>
+        <dl class="result-grid">
+          <div><dt>4대보험 (월)</dt><dd id="res-ins">-</dd></div>
+          <div><dt>소득세+지방세 (월)</dt><dd id="res-tax">-</dd></div>
+          <div><dt>연 실수령액</dt><dd id="res-year">-</dd></div>
+          <div><dt>총 공제율</dt><dd id="res-rate">-</dd></div>
+        </dl>
+      </div>
+
+      <div class="breakdown">
+        <h2>공제 내역</h2>
+        <table class="with-head">
+          <thead>
+            <tr><th>항목</th><th class="num">월</th><th class="num">연간</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금<small id="rate-pension">근로자 5.0%</small></td><td class="num" id="bd-pension">-</td><td class="num" id="bd-pension-y">-</td></tr>
+            <tr><td>건강보험<small id="rate-health">근로자 3.595%</small></td><td class="num" id="bd-health">-</td><td class="num" id="bd-health-y">-</td></tr>
+            <tr><td>장기요양보험<small id="rate-care">건강보험료의 13.90%</small></td><td class="num" id="bd-care">-</td><td class="num" id="bd-care-y">-</td></tr>
+            <tr><td>고용보험<small id="rate-employ">근로자 0.9%</small></td><td class="num" id="bd-employ">-</td><td class="num" id="bd-employ-y">-</td></tr>
+            <tr><td>소득세<small>근로소득 기준 추정</small></td><td class="num" id="bd-tax">-</td><td class="num" id="bd-tax-y">-</td></tr>
+            <tr><td>지방소득세<small>소득세의 10%</small></td><td class="num" id="bd-local">-</td><td class="num" id="bd-local-y">-</td></tr>
+            <tr class="total"><td>공제 합계</td><td class="num" id="bd-total">-</td><td class="num" id="bd-total-y">-</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>세전 월급 / 실수령액</td><td class="num" id="bd-gross">-</td><td class="num" id="bd-net-y">-</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="copy-btn">결과 복사</button>
+        <button class="btn btn-ghost" type="button" id="link-btn">링크 복사</button>
+      </div>
+
+      <p class="disclaimer">회사는 실제로 국세청 <strong>근로소득 간이세액표</strong>로 매달 소득세를 떼고 연말정산에서 정산합니다. 이 계산기는 간이세액표가 반영하는 항목(근로소득공제·기본공제·연금보험료공제·특별소득·세액공제 상당액·근로소득세액공제)을 같은 구조로 계산하되, 급여 구간을 1원 단위로 계산해 급여명세서와 몇천 원~몇만 원 차이가 날 수 있습니다. 국민연금은 기준소득월액 상·하한(2026. 7.~2027. 6. 하한 41만 원·상한 659만 원)을 적용하고, 건강보험료·장기요양보험료·고용보험료는 10원 미만을 절사했습니다.</p>
+    </section>
+  </div>
+
+  <section class="wrap section article">
+    <h2>계산기가 쓰는 2026·2027년 요율</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>근로자 본인 부담 기준. 2026년 12월 16일 확인.</caption>
+        <thead>
+          <tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th><th>근거</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>국민연금</td><td class="num">4.75%</td><td class="num">5.0%</td><td>국민연금법 부칙 (총 9.5% → 10%)</td></tr>
+          <tr><td>건강보험</td><td class="num">3.595%</td><td class="num">3.595%</td><td>총 7.19% 동결 (2026. 9. 8. 건정심)</td></tr>
+          <tr><td>장기요양보험</td><td class="num">건보료의 13.14%</td><td class="num">건보료의 13.90%</td><td>소득 대비 0.9448% → 0.9994%</td></tr>
+          <tr><td>고용보험</td><td class="num">0.9%</td><td class="num">0.9%</td><td>실업급여분. 1.0% 인상안은 법 개정 진행 중</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">2027년 장기요양보험료율 0.9994%는 2026년 10월 30일 장기요양위원회 의결값이며, 시행령 개정 공포로 확정됩니다. 시행령이 현행대로라면 13.14%가 적용되므로, 계산 결과는 두 경우의 중간값으로 이해해 주세요.</p>
+
+    <h2>실수령액은 이렇게 계산합니다</h2>
+    <ol>
+      <li><strong>과세 대상 월급</strong> = 세전 월급 − 비과세액(식대 등). 4대보험료도 이 금액을 기준으로 냅니다.</li>
+      <li><strong>4대보험료</strong> = 국민연금(기준소득월액 × 5%) + 건강보험(보수월액 × 3.595%) + 장기요양(건강보험료 × 13.90%) + 고용보험(보수월액 × 0.9%).</li>
+      <li><strong>소득세</strong> = 연간 과세급여에서 근로소득공제·기본공제·국민연금 공제·간이세액표가 가정하는 특별소득·세액공제 상당액을 뺀 과세표준에 기본세율(6~45%)을 적용하고, 근로소득세액공제를 뺀 뒤 12로 나눈 값.</li>
+      <li><strong>지방소득세</strong> = 소득세의 10%.</li>
+      <li><strong>월 실수령액</strong> = 세전 월급 − 4대보험료 − 소득세 − 지방소득세.</li>
+    </ol>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>연봉 4,000만 원이면 월 실수령액이 얼마인가요?</summary>
+        <p>부양가족 1명(본인), 비과세 식대 20만 원, 2027년 요율 기준으로 월 실수령액은 약 292만 원입니다. 세부 금액은 위 계산기에 연봉을 넣어 확인해 보세요. 같은 연봉이라도 부양가족이 늘거나 비과세액이 커지면 실수령액이 올라갑니다.</p>
+      </details>
+      <details>
+        <summary>부양가족 수를 늘리면 얼마나 달라지나요?</summary>
+        <p>기본공제 1명당 연 150만 원이 과세표준에서 빠집니다. 과세표준 1,400만 원 이하 구간(세율 6%)이면 1명당 연 9만 원, 15% 구간이면 연 22만 5,000원 수준으로 소득세가 줄어듭니다. 다만 실제로는 부양가족의 소득·나이 요건을 충족해야 공제가 인정됩니다.</p>
+      </details>
+      <details>
+        <summary>비과세 식대 20만 원은 어떻게 반영되나요?</summary>
+        <p>식대·차량유지비 등 비과세 항목은 4대보험료와 소득세 계산에서 모두 빠집니다. 월 20만 원이면 연 240만 원이 과세 대상에서 제외되고, 15% 구간 기준으로 연 30만 원 안팎의 세금이 줄어듭니다. 자세한 내용은 <a href="../guides/tax-free-meal.html">비과세 식대 가이드</a>에서 다룹니다.</p>
+      </details>
+      <details>
+        <summary>계산 결과를 링크로 보낼 수 있나요?</summary>
+        <p>네. ‘링크 복사’를 누르면 입력한 연봉·부양가족·비과세액이 담긴 주소가 복사됩니다. 받는 사람이 열면 같은 조건으로 계산된 결과가 바로 보입니다.</p>
+      </details>
+    </div>
+
+    <p style="margin-top:26px"><a class="btn btn-ghost" href="../guides/2027-salary-table.html">2027 연봉별 실수령액 표 전체 보기 →</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">월급노트</div>
+        <p>직장인과 아르바이트생을 위한 돈 계산기와 제도 가이드. 정부·공공기관과 무관한 민간 정보 사이트입니다.</p>
+      </div>
+      <div>
+        <div class="footer-brand" style="font-size:.85rem">계산기</div>
+        <ul>
+          <li><a href="salary.html">연봉·월급 실수령액</a></li>
+          <li><a href="hourly.html">시급·주휴수당</a></li>
+          <li><a href="savings.html">예금·적금 이자</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-brand" style="font-size:.85rem">사이트</div>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>계산 결과는 공개된 요율과 법령을 바탕으로 한 <strong>참고용 추정치</strong>입니다. 실제 급여·세금·보험료는 회사 규정, 개인 소득공제·세액공제 항목에 따라 달라질 수 있습니다.</p>
+      <p>&copy; 2026 월급노트. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var RATES = {
+    2026: { pension: 0.0475, health: 0.03595, careRatio: 0.1314, employ: 0.009, pensionMin: 410000, pensionMax: 6590000 },
+    2027: { pension: 0.05,   health: 0.03595, careRatio: 0.1390, employ: 0.009, pensionMin: 410000, pensionMax: 6590000 }
+  };
+
+  var state = { year: 2027, mode: 'annual', grossAnnual: 40000000, grossMonthly: null, deps: 1, nontax: 200000, employUp: false };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var won = window.MN.won;
+  var wonUnit = window.MN.wonUnit;
+  var floor10 = function (n) { return Math.floor(n / 10 + 1e-9) * 10; };
+
+  /* ---- 세금 계산 ---- */
+  function earnedIncomeDeduction(g) {
+    if (g <= 5000000) return g * 0.7;
+    if (g <= 15000000) return 3500000 + (g - 5000000) * 0.4;
+    if (g <= 45000000) return 7500000 + (g - 15000000) * 0.15;
+    if (g <= 100000000) return 12000000 + (g - 45000000) * 0.05;
+    return Math.min(14750000 + (g - 100000000) * 0.02, 20000000);
+  }
+
+  var BRACKETS = [
+    { limit: 14000000, rate: 0.06, prog: 0 },
+    { limit: 50000000, rate: 0.15, prog: 1260000 },
+    { limit: 88000000, rate: 0.24, prog: 5760000 },
+    { limit: 150000000, rate: 0.35, prog: 15440000 },
+    { limit: 300000000, rate: 0.38, prog: 19940000 },
+    { limit: 500000000, rate: 0.40, prog: 25940000 },
+    { limit: 1000000000, rate: 0.42, prog: 35940000 },
+    { limit: Infinity, rate: 0.45, prog: 65940000 }
+  ];
+
+  function progressiveTax(base) {
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i].limit) return Math.max(0, base * BRACKETS[i].rate - BRACKETS[i].prog);
+    }
+    return 0;
+  }
+
+  function annualTax(annualTaxable, monthlyPension, deps) {
+    var workIncome = annualTaxable - earnedIncomeDeduction(annualTaxable);
+    var personal = 1500000 * deps;
+    var taxBase = Math.max(0, workIncome - personal - monthlyPension * 12 - specialDeduction(annualTaxable, deps));
+    var calculated = progressiveTax(taxBase);
+
+    var credit;
+    if (annualTaxable <= 33000000) {
+      credit = calculated <= 740000 ? calculated * 0.55 : 740000 * 0.55 + (calculated - 740000) * 0.3;
+    } else {
+      credit = calculated * 0.3;
+    }
+    var limit = annualTaxable <= 33000000 ? 740000
+      : annualTaxable <= 70000000 ? 660000
+      : annualTaxable <= 120000000 ? 500000 : 200000;
+    credit = Math.min(credit, limit);
+
+    var determined = Math.max(0, Math.round(calculated - credit));
+    return { taxBase: taxBase, calculated: calculated, credit: credit, incomeTax: determined, localTax: Math.round(determined * 0.1) };
+  }
+
+  /* 소득세법 시행령 별표2가 간이세액표에 반영한 ‘특별소득공제·특별세액공제 중 일부’ */
+  function specialDeduction(gross, deps) {
+    var base = deps === 1 ? 3100000 : deps === 2 ? 3600000 : 5000000;
+    if (gross <= 30000000) {
+      var add = deps >= 3 ? Math.max(0, gross - 40000000) * 0.04 : 0;
+      return Math.max(0, base + gross * (deps <= 2 ? 0.04 : 0.07) + add);
+    }
+    if (gross <= 45000000) {
+      return Math.max(0, base + gross * (deps <= 2 ? 0.04 : 0.07) - (gross - 30000000) * 0.05);
+    }
+    if (gross <= 70000000) {
+      return base + gross * (deps === 1 ? 0.015 : deps === 2 ? 0.02 : 0.05);
+    }
+    return base + gross * (deps === 1 ? 0.005 : deps === 2 ? 0.01 : 0.03);
+  }
+
+  /* ---- 화면 갱신 ---- */
+  function compute() {
+    var r = RATES[state.year];
+    var monthlyGross = state.mode === 'annual' ? state.grossAnnual / 12 : state.grossMonthly;
+    monthlyGross = Math.max(0, monthlyGross);
+
+    var monthlyTaxable = Math.max(0, monthlyGross - state.nontax);
+    var pensionBase = Math.min(Math.max(monthlyTaxable, r.pensionMin), r.pensionMax);
+    var pension = floor10(pensionBase * r.pension);
+    var health = floor10(monthlyTaxable * r.health);
+    var care = floor10(health * r.careRatio);
+    var employRate = (state.year === 2027 && state.employUp) ? 0.01 : r.employ;
+    var employ = floor10(monthlyTaxable * employRate);
+
+    var t = annualTax(monthlyTaxable * 12, pension, state.deps);
+    var taxM = Math.round(t.incomeTax / 12);
+    var localM = Math.round(t.localTax / 12);
+
+    var insM = pension + health + care + employ;
+    var totalM = insM + taxM + localM;
+    var netM = monthlyGross - totalM;
+
+    return {
+      monthlyGross: monthlyGross, monthlyTaxable: monthlyTaxable,
+      pension: pension, health: health, care: care, employ: employ, employRate: employRate,
+      tax: taxM, local: localM, ins: insM, total: totalM, net: netM,
+      netYear: netM * 12, grossYear: monthlyGross * 12,
+      rate: monthlyGross > 0 ? totalM / monthlyGross : 0,
+      detail: t
+    };
+  }
+
+  var last = null;
+
+  function render() {
+    var m = compute();
+    last = m;
+
+    $('res-label').textContent = '월 실수령액 · ' + state.year + '년 기준';
+    $('res-main').innerHTML = won(m.net) + '<small>원</small>';
+    $('res-sub').textContent = '세전 월급 ' + wonUnit(m.monthlyGross) + ' · 연 실수령 ' + wonUnit(m.netYear);
+    $('res-ins').textContent = wonUnit(m.ins);
+    $('res-tax').textContent = wonUnit(m.tax + m.local);
+    $('res-year').textContent = wonUnit(m.netYear);
+    $('res-rate').textContent = (m.rate * 100).toFixed(1) + '%';
+
+    $('bd-pension').textContent = wonUnit(m.pension);
+    $('bd-pension-y').textContent = wonUnit(m.pension * 12);
+    $('bd-health').textContent = wonUnit(m.health);
+    $('bd-health-y').textContent = wonUnit(m.health * 12);
+    $('bd-care').textContent = wonUnit(m.care);
+    $('bd-care-y').textContent = wonUnit(m.care * 12);
+    $('bd-employ').textContent = wonUnit(m.employ);
+    $('bd-employ-y').textContent = wonUnit(m.employ * 12);
+    $('bd-tax').textContent = wonUnit(m.tax);
+    $('bd-tax-y').textContent = wonUnit(m.detail.incomeTax);
+    $('bd-local').textContent = wonUnit(m.local);
+    $('bd-local-y').textContent = wonUnit(m.detail.localTax);
+    $('bd-total').textContent = wonUnit(m.total);
+    $('bd-total-y').textContent = wonUnit(m.total * 12);
+    $('bd-gross').textContent = wonUnit(m.monthlyGross);
+    $('bd-net-y').textContent = wonUnit(m.netYear);
+
+    var r = RATES[state.year];
+    $('rate-pension').textContent = '근로자 ' + (r.pension * 100).toFixed(2).replace(/0+$/, '').replace(/\.$/, '') + '%';
+    $('rate-health').textContent = '근로자 3.595%';
+    $('rate-care').textContent = '건강보험료의 ' + (r.careRatio * 100).toFixed(2) + '%';
+    $('rate-employ').textContent = '근로자 ' + (m.employRate * 100).toFixed(1) + '%';
+  }
+
+  function syncUrl() {
+    if (!history.replaceState) return;
+    var p = new URLSearchParams();
+    if (state.mode === 'annual') p.set('annual', String(Math.round(state.grossAnnual)));
+    else p.set('monthly', String(Math.round(state.grossMonthly)));
+    p.set('deps', String(state.deps));
+    p.set('nontax', String(state.nontax));
+    p.set('year', String(state.year));
+    if (state.employUp) p.set('up', '1');
+    history.replaceState(null, '', location.pathname + '?' + p.toString());
+  }
+
+  /* ---- 입력 이벤트 ---- */
+  function setPill(group, attr, value) {
+    group.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === String(value)));
+    });
+  }
+
+  document.querySelectorAll('[data-year]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.year = Number(btn.getAttribute('data-year'));
+      setPill(btn.closest('.segmented'), 'data-year', state.year);
+      $('year-hint').textContent = state.year === 2026
+        ? '2026년 요율: 국민연금 4.75% · 건강보험 3.595% · 장기요양 건보료의 13.14% · 고용보험 0.9%'
+        : '2027년 요율: 국민연금 5.0% · 건강보험 3.595% · 장기요양 건보료의 13.90% · 고용보험 0.9%';
+      render(); syncUrl();
+    });
+  });
+
+  document.querySelectorAll('[data-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-mode');
+      if (mode === state.mode) return;
+      // 기준 전환 시 금액 환산
+      if (mode === 'monthly') {
+        state.grossMonthly = state.grossAnnual / 12;
+        state.mode = 'monthly';
+        $('amount-label').textContent = '월급 (세전)';
+        fillAmount(state.grossMonthly);
+      } else {
+        state.grossAnnual = state.grossMonthly * 12;
+        state.mode = 'annual';
+        $('amount-label').textContent = '연봉 (세전)';
+        fillAmount(state.grossAnnual);
+      }
+      setPill(btn.closest('.segmented'), 'data-mode', mode);
+      updateChips();
+      render(); syncUrl();
+    });
+  });
+
+  function fillAmount(v) {
+    $('amount').value = won(Math.round(v));
+  }
+
+  function updateChips() {
+    document.querySelectorAll('#amount-chips .chip').forEach(function (c) {
+      var annual = Number(c.getAttribute('data-amount'));
+      var v = state.mode === 'annual' ? annual : Math.round(annual / 12 / 10000) * 10000;
+      c.textContent = won(v / 10000) + '만';
+    });
+  }
+
+  var amountEl = $('amount');
+  amountEl.addEventListener('input', function () {
+    var raw = window.MN.rawNumber(amountEl);
+    var pos = amountEl.selectionStart;
+    var before = amountEl.value.length;
+    amountEl.value = raw === 0 && amountEl.value === '' ? '' : won(raw);
+    var diff = amountEl.value.length - before;
+    try { amountEl.setSelectionRange(pos + diff, pos + diff); } catch (e) {}
+    if (state.mode === 'annual') state.grossAnnual = raw; else state.grossMonthly = raw;
+    render(); syncUrl();
+  });
+
+  document.querySelectorAll('#amount-chips .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var v = Number(chip.getAttribute('data-amount'));
+      if (state.mode === 'annual') state.grossAnnual = v; else state.grossMonthly = v / 12;
+      fillAmount(state.mode === 'annual' ? v : v / 12);
+      render(); syncUrl();
+    });
+  });
+
+  $('deps').addEventListener('change', function () {
+    state.deps = Number($('deps').value);
+    render(); syncUrl();
+  });
+
+  var nontaxEl = $('nontax');
+  nontaxEl.addEventListener('input', function () {
+    var raw = window.MN.rawNumber(nontaxEl);
+    nontaxEl.value = won(raw);
+    state.nontax = raw;
+    render(); syncUrl();
+  });
+
+  $('employ-up').addEventListener('change', function () {
+    state.employUp = $('employ-up').checked;
+    render(); syncUrl();
+  });
+
+  /* ---- 복사 ---- */
+  function summaryText() {
+    var m = last;
+    var lines = [
+      '[' + state.year + '년 실수령액 계산 · 월급노트]',
+      '세전 월급 ' + wonUnit(m.monthlyGross) + ' (연 ' + wonUnit(m.grossYear) + ')',
+      '4대보험 ' + wonUnit(m.ins) + ' · 소득세 ' + wonUnit(m.tax) + ' · 지방소득세 ' + wonUnit(m.local),
+      '→ 월 실수령액 ' + wonUnit(m.net),
+      '→ 연 실수령액 ' + wonUnit(m.netYear),
+      '(부양가족 ' + state.deps + '명, 비과세 월 ' + wonUnit(state.nontax) + ' 기준)'
+    ];
+    return lines.join('\n');
+  }
+
+  $('copy-btn').addEventListener('click', function () {
+    window.MN.copy(summaryText(), '결과를 복사했어요');
+  });
+
+  $('link-btn').addEventListener('click', function () {
+    syncUrl();
+    var url = location.origin + location.pathname + location.search;
+    window.MN.copy(url, '링크를 복사했어요');
+  });
+
+  /* ---- URL 파라미터 복원 ---- */
+  (function init() {
+    var p = new URLSearchParams(location.search);
+    if (p.get('year')) {
+      state.year = p.get('year') === '2026' ? 2026 : 2027;
+      setPill(document.querySelector('[data-year="' + state.year + '"]').closest('.segmented'), 'data-year', state.year);
+      $('year-hint').textContent = state.year === 2026
+        ? '2026년 요율: 국민연금 4.75% · 건강보험 3.595% · 장기요양 건보료의 13.14% · 고용보험 0.9%'
+        : '2027년 요율: 국민연금 5.0% · 건강보험 3.595% · 장기요양 건보료의 13.90% · 고용보험 0.9%';
+    }
+    if (p.get('deps')) { state.deps = Math.min(6, Math.max(1, Number(p.get('deps')) || 1)); $('deps').value = String(state.deps); }
+    if (p.get('nontax') !== null && p.get('nontax') !== undefined && p.get('nontax') !== '') {
+      state.nontax = Number(p.get('nontax')) || 0; nontaxEl.value = won(state.nontax);
+    }
+    if (p.get('up') === '1') { state.employUp = true; $('employ-up').checked = true; }
+    if (p.get('monthly')) {
+      state.mode = 'monthly'; state.grossMonthly = Number(p.get('monthly')) || 0;
+      $('amount-label').textContent = '월급 (세전)';
+      setPill(document.querySelector('[data-mode="monthly"]').closest('.segmented'), 'data-mode', 'monthly');
+      fillAmount(state.grossMonthly);
+    } else if (p.get('annual')) {
+      state.mode = 'annual'; state.grossAnnual = Number(p.get('annual')) || 0;
+      setPill(document.querySelector('[data-mode="annual"]').closest('.segmented'), 'data-mode', 'annual');
+      fillAmount(state.grossAnnual);
+    }
+    updateChips();
+    render();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예금·적금 이자 계산기 (세후 만기 수령액, 15.4% 과세) | 월급노트</title>
+<meta name="description" content="예금과 적금, 단리와 복리를 선택해 세후 이자와 만기 수령액을 계산합니다. 일반과세 15.4%, 비과세, 세금우대 9.9%를 반영하고 예금·적금 이자 차이를 같은 조건에서 비교합니다.">
+<link rel="canonical" href="https://wolgeup.com/calculators/savings.html">
+<meta name="theme-color" content="#F8FAFC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="월급노트">
+<meta property="og:title" content="예금·적금 이자 계산기 | 월급노트">
+<meta property="og:description" content="단리·복리, 과세 방식까지 반영한 세후 만기 수령액 계산기.">
+<meta property="og:url" content="https://wolgeup.com/calculators/savings.html">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- Google AdSense: 승인 후 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 실제 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "예금·적금 만기 수령액 계산기",
+  "url": "https://wolgeup.com/calculators/savings.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "description": "예금·적금, 단리·복리, 일반과세·비과세·세금우대를 선택해 세후 이자와 만기 수령액을 계산합니다."
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark" aria-hidden="true">₩</span>
+      <span>월급노트<small>2027 돈 계산기</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="salary.html">실수령액 계산기</a></li>
+        <li><a href="hourly.html">시급·주휴수당</a></li>
+        <li><a href="savings.html" aria-current="page">예금·적금 이자</a></li>
+        <li><a href="../guides/savings-tax-tip.html">가이드</a></li>
+        <li><a href="../about.html">소개</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap page-head">
+    <nav class="breadcrumb" aria-label="위치"><a href="../index.html">홈</a><span>/</span>예금·적금 이자 계산기</nav>
+    <h1>예금·적금 만기 수령액 계산기</h1>
+    <p class="lead" style="max-width:40em">단리·복리, 일반과세·비과세·세금우대를 골라 세후 이자와 만기 수령액을 계산합니다. 적금으로 넣으면 같은 금액을 예금으로 넣을 때와 얼마나 차이 나는지도 보여드려요.</p>
+  </div>
+
+  <div class="wrap calc-layout">
+    <section class="card" aria-label="계산 조건 입력">
+      <div class="field">
+        <label>상품 종류</label>
+        <div class="segmented" role="group" aria-label="상품 종류">
+          <button type="button" data-kind="deposit" aria-pressed="true">예금 (목돈 거치)</button>
+          <button type="button" data-kind="saving" aria-pressed="false">적금 (매달 납입)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="principal" id="principal-label">예치 금액</label>
+        <div class="input-row">
+          <input type="text" id="principal" inputmode="numeric" value="10,000,000" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <div class="chips" id="principal-chips">
+          <button class="chip" type="button" data-amount="1000000">100만</button>
+          <button class="chip" type="button" data-amount="5000000">500만</button>
+          <button class="chip" type="button" data-amount="10000000">1,000만</button>
+          <button class="chip" type="button" data-amount="30000000">3,000만</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rate">연 이자율</label>
+        <div class="input-row">
+          <input type="number" id="rate" value="3.5" min="0" max="30" step="0.1" inputmode="decimal">
+          <span class="unit">%</span>
+        </div>
+        <span class="hint">세전 기준 금리. 우대금리까지 더한 최종 금리를 넣으세요.</span>
+      </div>
+
+      <div class="field">
+        <label for="months">가입 기간</label>
+        <div class="input-row">
+          <input type="number" id="months" value="12" min="1" max="120" step="1" inputmode="numeric">
+          <span class="unit">개월</span>
+        </div>
+        <div class="chips" id="months-chips">
+          <button class="chip" type="button" data-months="6">6개월</button>
+          <button class="chip" type="button" data-months="12">12개월</button>
+          <button class="chip" type="button" data-months="24">24개월</button>
+          <button class="chip" type="button" data-months="36">36개월</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>이자 계산 방식</label>
+        <div class="segmented" role="group" aria-label="이자 계산 방식">
+          <button type="button" data-compound="0" aria-pressed="true">단리</button>
+          <button type="button" data-compound="1" aria-pressed="false">복리 (월복리)</button>
+        </div>
+        <span class="hint">시중은행 정기예금·적금은 대부분 단리입니다. 복리는 이자에 다시 이자가 붙는 방식이에요.</span>
+      </div>
+
+      <div class="field">
+        <label for="tax">이자 과세</label>
+        <select id="tax">
+          <option value="0.154" selected>일반과세 (15.4%)</option>
+          <option value="0">비과세 (0%)</option>
+          <option value="0.099">세금우대 (9.9%)</option>
+        </select>
+        <span class="hint">일반과세는 이자소득세 14% + 지방소득세 1.4%입니다. 청년미래적금·청년도약계좌 등은 비과세.</span>
+      </div>
+    </section>
+
+    <section aria-label="계산 결과">
+      <div class="result-card">
+        <p class="result-label" id="res-label">만기 수령액 (세후)</p>
+        <p class="result-value" id="res-main">0<small>원</small></p>
+        <p class="result-sub" id="res-sub">값을 입력하면 바로 계산됩니다.</p>
+        <dl class="result-grid">
+          <div><dt>세전 이자</dt><dd id="res-gross">-</dd></div>
+          <div><dt>이자소득세</dt><dd id="res-tax">-</dd></div>
+          <div><dt>세후 이자</dt><dd id="res-net">-</dd></div>
+          <div><dt>연 실효 수익률</dt><dd id="res-yield">-</dd></div>
+        </dl>
+      </div>
+
+      <div class="breakdown">
+        <h2>계산 내역</h2>
+        <table class="with-head">
+          <thead><tr><th>항목</th><th class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td id="bd-principal-label">원금</td><td class="num" id="bd-principal">-</td></tr>
+            <tr><td>세전 이자<small id="bd-rate-note">단리 · 연 3.5% · 12개월</small></td><td class="num" id="bd-interest">-</td></tr>
+            <tr><td>이자소득세 + 지방소득세<small id="bd-tax-note">15.4%</small></td><td class="num" id="bd-tax">-</td></tr>
+            <tr><td>세후 이자</td><td class="num" id="bd-net">-</td></tr>
+            <tr class="total"><td>만기 수령액</td><td class="num" id="bd-total">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <p style="margin:0 0 6px;font-size:.8rem;font-weight:700;color:var(--muted)" id="compare-label">같은 총액을 예금으로 넣으면</p>
+        <p style="margin:0;font-size:1.05rem;font-weight:800" id="compare-value">-</p>
+        <p style="margin:6px 0 0;font-size:.8rem;color:var(--muted)" id="compare-note"></p>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="copy-btn">결과 복사</button>
+        <button class="btn btn-ghost" type="button" id="link-btn">링크 복사</button>
+      </div>
+
+      <p class="disclaimer">은행 상품은 세전 금리와 우대조건이 상품마다 다르고, 중도해지하면 약정금리보다 낮은 금리가 적용됩니다. 이 계산기는 월 단위 단리·월복리를 가정한 참고용 추정치이며, 실제 이자는 은행의 일 단위 이자 계산 방식과 이자 지급 시점에 따라 몇백 원~몇천 원 차이가 날 수 있습니다.</p>
+    </section>
+  </div>
+
+  <section class="wrap section article">
+    <h2>예금과 적금, 이자가 두 배 차이 나는 이유</h2>
+    <p>예금은 목돈을 한 번에 넣고 만기에 이자를 받습니다. 적금은 매달 나눠 넣기 때문에 첫 달에 넣은 돈만 12개월치 이자를 받고, 마지막 달에 넣은 돈은 1개월치 이자만 받습니다. 그래서 같은 금리·같은 기간이라면 <strong>적금의 실제 이자는 예금의 절반 안팎</strong>입니다.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>연 3.5% 단리, 12개월, 일반과세 15.4% 가정. 위 계산기로 확인한 값.</caption>
+        <thead><tr><th>구분</th><th class="num">총 납입</th><th class="num">세전 이자</th><th class="num">세후 이자</th></tr></thead>
+        <tbody>
+          <tr><td>예금 1,200만 원</td><td class="num">12,000,000원</td><td class="num">420,000원</td><td class="num">355,320원</td></tr>
+          <tr><td>적금 월 100만 원</td><td class="num">12,000,000원</td><td class="num">227,500원</td><td class="num">192,465원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">적금 단리 이자 = 월 납입액 × (연이율 ÷ 12) × (n × (n+1) ÷ 2). 12개월이면 78개월분 이자가 붙습니다.</p>
+
+    <h2>이자소득세 15.4%, 이렇게 줄입니다</h2>
+    <ul>
+      <li><strong>비과세 상품</strong>을 쓰세요. 청년미래적금, 청년도약계좌, 조합원 예탁금 등은 이자소득세가 0%입니다.</li>
+      <li><strong>금융소득 2,000만 원</strong>이 넘으면 이자·배당이 종합과세로 넘어가 세율이 뛰습니다. 예금을 쪼개는 것만으로는 피할 수 없고, 비과세·분리과세 상품으로 옮겨야 합니다.</li>
+      <li><strong>ISA</strong>는 순이익 200만 원(서민형 400만 원)까지 비과세, 초과분은 9.9% 분리과세입니다.</li>
+    </ul>
+    <p>자세한 계산법과 비교는 <a href="../guides/savings-tax-tip.html">예금·적금 이자와 세금 가이드</a>에서 다룹니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>예금 1,000만 원을 연 3.5%로 1년 넣으면 얼마 받나요?</summary>
+        <p>단리 기준 세전 이자 350,000원, 일반과세(15.4%) 53,900원을 빼면 세후 296,100원, 만기 수령액은 10,296,100원입니다. 비과세 상품이면 10,350,000원을 받습니다.</p>
+      </details>
+      <details>
+        <summary>복리로 계산하면 얼마나 더 받나요?</summary>
+        <p>월복리 3.5%로 12개월이면 세전 이자가 단리 350,000원에서 약 355,700원으로 5,700원 늘어납니다. 기간이 길수록 차이가 커지지만, 시중은행 정기예금·적금은 대부분 단리라 복리 효과는 상품 설명서에서 확인해야 합니다.</p>
+      </details>
+      <details>
+        <summary>세금우대 9.9%는 어떤 상품인가요?</summary>
+        <p>세금우대종합저축처럼 이자소득세를 9%(지방소득세 포함 9.9%)만 내는 상품입니다. 가입 자격과 한도가 정해져 있고 취급 은행이 줄었으니, 가입 전에 해당 상품이 아직 판매 중인지 확인하세요.</p>
+      </details>
+      <details>
+        <summary>중도해지하면 이자는 어떻게 되나요?</summary>
+        <p>보통 약정금리의 50~70% 수준(또는 기본금리)이 적용되고, 이미 받은 이자와의 차액을 토해내야 할 수도 있습니다. 12개월 만기 상품을 6개월에 깨면 세전 이자가 절반 이하로 줄어드는 경우가 많습니다.</p>
+      </details>
+    </div>
+
+    <p style="margin-top:26px"><a class="btn btn-ghost" href="../guides/2027-support-funds.html">비과세 청년적금 조건 확인하기 →</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">월급노트</div>
+        <p>직장인과 아르바이트생을 위한 돈 계산기와 제도 가이드. 정부·공공기관과 무관한 민간 정보 사이트입니다.</p>
+      </div>
+      <div>
+        <div class="footer-brand" style="font-size:.85rem">계산기</div>
+        <ul>
+          <li><a href="salary.html">연봉·월급 실수령액</a></li>
+          <li><a href="hourly.html">시급·주휴수당</a></li>
+          <li><a href="savings.html">예금·적금 이자</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-brand" style="font-size:.85rem">사이트</div>
+        <ul>
+          <li><a href="../about.html">사이트 소개</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>계산 결과는 공개된 금리와 세율을 바탕으로 한 <strong>참고용 추정치</strong>입니다. 실제 이자는 금융기관의 약정과 계산 방식에 따라 달라집니다.</p>
+      <p>&copy; 2026 월급노트. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var won = window.MN.won;
+  var wonUnit = window.MN.wonUnit;
+
+  var state = { kind: 'deposit', principal: 10000000, rate: 3.5, months: 12, compound: false, taxRate: 0.154 };
+
+  function round(n) { return Math.round(n); }
+
+  function interestFor(kind, principal, rate, months, compound) {
+    var i = rate / 100 / 12;
+    if (kind === 'deposit') {
+      if (!compound) return principal * (rate / 100) * (months / 12);
+      return principal * (Math.pow(1 + i, months) - 1);
+    }
+    /* 적금: 매달 초 납입 */
+    if (!compound) return principal * i * (months * (months + 1) / 2);
+    if (i === 0) return 0;
+    return principal * ((Math.pow(1 + i, months) - 1) / i) * (1 + i) - principal * months;
+  }
+
+  function compute() {
+    var months = Math.max(1, Math.round(state.months));
+    var rate = Math.max(0, state.rate);
+    var monthly = state.kind === 'saving';
+    var principalTotal = monthly ? state.principal * months : state.principal;
+    var gross = interestFor(state.kind, state.principal, rate, months, state.compound);
+    var tax = gross * state.taxRate;
+    var net = gross - tax;
+    return {
+      principalTotal: principalTotal, gross: gross, tax: tax, net: net,
+      total: principalTotal + net, months: months, rate: rate,
+      yieldPct: principalTotal > 0 ? (net / principalTotal) * (12 / months) * 100 : 0
+    };
+  }
+
+  var last = null;
+
+  function render() {
+    var m = compute();
+    last = m;
+
+    $('res-label').textContent = '만기 수령액 (세후)';
+    $('res-main').innerHTML = won(m.total) + '<small>원</small>';
+    $('res-sub').textContent = (state.kind === 'saving' ? '월 ' + wonUnit(state.principal) + ' × ' + m.months + '개월' : wonUnit(m.principalTotal) + ' 예치')
+      + ' · 연 ' + m.rate + '% · ' + (state.compound ? '월복리' : '단리');
+    $('res-gross').textContent = wonUnit(m.gross);
+    $('res-tax').textContent = wonUnit(m.tax);
+    $('res-net').textContent = wonUnit(m.net);
+    $('res-yield').textContent = m.yieldPct.toFixed(2) + '%';
+
+    $('bd-principal-label').textContent = state.kind === 'saving' ? '납입 원금 합계 (월 ' + wonUnit(state.principal) + ' × ' + m.months + ')' : '원금';
+    $('bd-principal').textContent = wonUnit(m.principalTotal);
+    $('bd-interest').textContent = wonUnit(m.gross);
+    $('bd-rate-note').textContent = (state.compound ? '월복리' : '단리') + ' · 연 ' + m.rate + '% · ' + m.months + '개월';
+    $('bd-tax').textContent = wonUnit(m.tax);
+    $('bd-tax-note').textContent = '세율 ' + (state.taxRate * 100).toFixed(1) + '%';
+    $('bd-net').textContent = wonUnit(m.net);
+    $('bd-total').textContent = wonUnit(m.total);
+
+    /* 비교: 같은 총액을 반대 상품에 넣었을 때 */
+    var otherKind = state.kind === 'saving' ? 'deposit' : 'saving';
+    var otherGross;
+    if (otherKind === 'deposit') {
+      otherGross = interestFor('deposit', m.principalTotal, m.rate, m.months, state.compound);
+      $('compare-label').textContent = '같은 돈(' + wonUnit(m.principalTotal) + ')을 예금으로 한 번에 넣으면';
+    } else {
+      otherGross = interestFor('saving', m.principalTotal / m.months, m.rate, m.months, state.compound);
+      $('compare-label').textContent = '같은 돈(' + wonUnit(m.principalTotal) + ')을 매달 나눠 적금으로 넣으면';
+    }
+    var otherNet = otherGross * (1 - state.taxRate);
+    var diff = otherNet - m.net;
+    $('compare-value').textContent = '세후 이자 ' + wonUnit(otherNet) + ' (지금 계산보다 ' + (diff >= 0 ? '+' : '−') + wonUnit(Math.abs(diff)) + ')';
+    $('compare-note').textContent = diff > 0
+      ? '지금 조건이 ' + wonUnit(diff) + ' 불리합니다. 목돈이 있다면 예금이, 매달 모으는 중이라면 적금이 맞습니다.'
+      : '지금 조건이 ' + wonUnit(-diff) + ' 유리합니다.';
+  }
+
+  /* 입력 */
+  var principalEl = $('principal');
+  principalEl.addEventListener('input', function () {
+    var raw = window.MN.rawNumber(principalEl);
+    principalEl.value = won(raw);
+    state.principal = raw;
+    render();
+  });
+  document.querySelectorAll('#principal-chips .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      state.principal = Number(c.getAttribute('data-amount'));
+      principalEl.value = won(state.principal);
+      render();
+    });
+  });
+
+  $('rate').addEventListener('input', function () {
+    state.rate = Number($('rate').value) || 0;
+    render();
+  });
+  $('months').addEventListener('input', function () {
+    state.months = Number($('months').value) || 1;
+    render();
+  });
+  document.querySelectorAll('#months-chips .chip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      state.months = Number(c.getAttribute('data-months'));
+      $('months').value = String(state.months);
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.kind = b.getAttribute('data-kind');
+      document.querySelectorAll('[data-kind]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      var isSaving = state.kind === 'saving';
+      $('principal-label').textContent = isSaving ? '월 납입액' : '예치 금액';
+      state.principal = isSaving ? 500000 : 10000000;
+      principalEl.value = won(state.principal);
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-compound]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.compound = b.getAttribute('data-compound') === '1';
+      document.querySelectorAll('[data-compound]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      render();
+    });
+  });
+
+  $('tax').addEventListener('change', function () {
+    state.taxRate = Number($('tax').value);
+    render();
+  });
+
+  /* 복사 */
+  $('copy-btn').addEventListener('click', function () {
+    var m = last;
+    var lines = [
+      '[예금·적금 이자 계산 · 월급노트]',
+      (state.kind === 'saving' ? '적금 월 ' + wonUnit(state.principal) : '예금 ' + wonUnit(state.principal))
+        + ' · 연 ' + m.rate + '% · ' + m.months + '개월 · ' + (state.compound ? '월복리' : '단리'),
+      '세전 이자 ' + wonUnit(m.gross) + ' − 세금 ' + wonUnit(m.tax),
+      '→ 세후 이자 ' + wonUnit(m.net),
+      '→ 만기 수령액 ' + wonUnit(m.total)
+    ];
+    window.MN.copy(lines.join('\n'), '결과를 복사했어요');
+  });
+  $('link-btn').addEventListener('click', function () {
+    if (history.replaceState) {
+      history.replaceState(null, '', location.pathname + '?kind=' + state.kind + '&p=' + Math.round(state.principal)
+        + '&r=' + state.rate + '&n=' + state.months + '&c=' + (state.compound ? 1 : 0) + '&t=' + state.taxRate);
+    }
+    window.MN.copy(location.origin + location.pathname + location.search, '링크를 복사했어요');
+  });
+
+  /* URL 복원 */
+  (function init() {
+    var p = new URLSearchParams(location.search);
+    if (p.get('kind') === 'saving') {
+      state.kind = 'saving';
+      document.querySelectorAll('[data-kind]').forEach(function (o) {
+        o.setAttribute('aria-pressed', String(o.getAttribute('data-kind') === 'saving'));
+      });
+      $('principal-label').textContent = '월 납입액';
+    }
+    if (p.get('p')) { state.principal = Number(p.get('p')) || state.principal; principalEl.value = won(state.principal); }
+    if (p.get('r')) { state.rate = Number(p.get('r')) || 0; $('rate').value = String(state.rate); }
+    if (p.get('n')) { state.months = Number(p.get('n')) || 12; $('months').value = String(state.months); }
+    if (p.get('c') === '1') {
+      state.compound = true;
+      document.querySelectorAll('[data-compound]').forEach(function (o) {
+        o.setAttribute('aria-pressed', String(o.getAttribute('data-compound') === '1'));
+      });
+    }
+    if (p.get('t')) {
+      state.taxRate = Number(p.get('t'));
+      $('tax').value = String(state.taxRate);
+    }
+    render();
+  })();
+})();
+</script>
+</body>
+</html>

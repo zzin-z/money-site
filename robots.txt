@@ -8,4 +8,4 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
-Sitemap: https://wolgeup.com/sitemap.xml
+Sitemap: https://donhaja.com/sitemap.xml

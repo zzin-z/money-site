@@ -35,8 +35,8 @@
 
 <!-- stat panel -->
 <rect x="64" y="438" width="1072" height="130" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-<text x="96" y="505.9" font-size="58" font-weight="800" fill="#4F46E5" letter-spacing="-1.5">19편</text>
-<text x="96" y="535.9" font-size="21" font-weight="600" fill="#64748B">2026. 12. 20. 기준</text>
+<text x="96" y="505.9" font-size="58" font-weight="800" fill="#4F46E5" letter-spacing="-1.5">21편</text>
+<text x="96" y="535.9" font-size="21" font-weight="600" fill="#64748B">2026. 12. 21. 기준</text>
 <rect x="751.0" y="483.0" width="114.0" height="40" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".18"/><text x="808.0" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">연말정산</text><rect x="875.0" y="483.0" width="94.0" height="40" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".18"/><text x="922.0" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">지원금</text><rect x="979.0" y="483.0" width="125.0" height="40" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".18"/><text x="1041.5" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">연금·퇴직</text>
 
 <!-- footer note -->

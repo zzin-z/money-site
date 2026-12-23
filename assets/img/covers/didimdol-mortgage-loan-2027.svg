@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="2027년 디딤돌·신생아 특례·보금자리론·스트레스 DSR 인포그래픽 — 순자산 5억 3,900만 원, 한도 4억 원, 금리 1.80%, 스트레스 DSR 3.0%">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#F1F5FB"/>
+  </linearGradient>
+  <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#4F46E5"/>
+    <stop offset="1" stop-color="#818CF8"/>
+  </linearGradient>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.4" fill="#0F172A" fill-opacity=".055"/>
+  </pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="1170" cy="-40" r="330" fill="#4F46E5" fill-opacity=".09"/>
+<circle cx="1150" cy="600" r="240" fill="#4F46E5" fill-opacity=".06"/>
+<rect x="0" y="0" width="14" height="630" fill="url(#mark)"/>
+
+<!-- brand -->
+<rect x="64" y="50" width="46" height="46" rx="13" fill="url(#mark)"/>
+<text x="87" y="82" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF">₩</text>
+<text x="124" y="72" font-size="25" font-weight="800" fill="#0F172A" letter-spacing="-0.5">부자연구소</text>
+<text x="124" y="94" font-size="15" font-weight="600" fill="#64748B">2027 돈 계산기 · 가이드</text>
+<text x="1136" y="82" text-anchor="end" font-size="19" font-weight="600" fill="#94A3B8">donhaja.com</text>
+
+<!-- eyebrow -->
+<rect x="64" y="142" width="177.7" height="44" rx="22" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".16"/>
+<text x="152.8" y="171" text-anchor="middle" font-size="22" font-weight="700" fill="#4338CA" letter-spacing=".5">주택대출·DSR</text>
+
+<!-- headline & sub -->
+<text x="64" y="280" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">2027 디딤돌·신생아 특례</text><text x="64" y="354" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">보금자리론·스트레스 DSR</text>
+<text x="64" y="410" font-size="25" font-weight="500" fill="#475569">순자산 5.39억 · 디딤돌 2억·2.85~4.15% · 신생아 4억·1.80% · DSR 수도권 3.0%</text>
+
+<!-- stat panel -->
+<rect x="64" y="438" width="1072" height="130" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="96" y="505.9" font-size="58" font-weight="800" fill="#4F46E5" letter-spacing="-1.5">5.39억</text>
+<text x="96" y="535.9" font-size="21" font-weight="600" fill="#64748B">2027.1.1 구입자금 순자산 기준 (전월세 3.74억)</text>
+<rect x="673.0" y="483.0" width="156.0" height="40" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".18"/><text x="751.0" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">디딤돌 2.4억</text><rect x="839.0" y="483.0" width="132.0" height="40" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".18"/><text x="905.0" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">신생아 4억</text><rect x="981.0" y="483.0" width="123.0" height="40" rx="20" fill="#EEF2FF" stroke="#4F46E5" stroke-opacity=".18"/><text x="1042.5" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">DSR 3.0%</text>
+
+<!-- footer note -->
+<text x="1136" y="604" text-anchor="end" font-size="16" font-weight="500" fill="#94A3B8">2026. 12. 기준 · 부자연구소</text>
+</svg>

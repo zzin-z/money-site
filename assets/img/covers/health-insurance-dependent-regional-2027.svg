@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="2027년 건강보험 피부양자·지역가입자·임의계속가입 인포그래픽 — 소득 2,000만, 재산 5.4억, 점수당 211.5원, 요율 7.19%, 장기요양 0.9994%, 임의계속 36개월">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#F1F5FB"/>
+  </linearGradient>
+  <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#059669"/>
+    <stop offset="1" stop-color="#34D399"/>
+  </linearGradient>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.4" fill="#0F172A" fill-opacity=".055"/>
+  </pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="1170" cy="-40" r="330" fill="#059669" fill-opacity=".09"/>
+<circle cx="1150" cy="600" r="240" fill="#059669" fill-opacity=".06"/>
+<rect x="0" y="0" width="14" height="630" fill="url(#mark)"/>
+
+<!-- brand -->
+<rect x="64" y="50" width="46" height="46" rx="13" fill="url(#mark)"/>
+<text x="87" y="82" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF">₩</text>
+<text x="124" y="72" font-size="25" font-weight="800" fill="#0F172A" letter-spacing="-0.5">부자연구소</text>
+<text x="124" y="94" font-size="15" font-weight="600" fill="#64748B">2027 돈 계산기 · 가이드</text>
+<text x="1136" y="82" text-anchor="end" font-size="19" font-weight="600" fill="#94A3B8">donhaja.com</text>
+
+<!-- eyebrow -->
+<rect x="64" y="142" width="185.4" height="44" rx="22" fill="#ECFDF5" stroke="#059669" stroke-opacity=".16"/>
+<text x="156.7" y="171" text-anchor="middle" font-size="22" font-weight="700" fill="#047857" letter-spacing=".5">건강보험 2027</text>
+
+<!-- headline & sub -->
+<text x="64" y="280" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">2027 피부양자·지역가입자</text><text x="64" y="354" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">임의계속가입·건보료 줄이기</text>
+<text x="64" y="410" font-size="25" font-weight="500" fill="#475569">소득 2,000만 · 재산 5.4억 · 점수당 211.5원 · 임의계속 50% 경감 · 36개월 비교</text>
+
+<!-- stat panel -->
+<rect x="64" y="438" width="1072" height="130" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="96" y="505.9" font-size="58" font-weight="800" fill="#059669" letter-spacing="-1.5">2,000만 원</text>
+<text x="96" y="535.9" font-size="21" font-weight="600" fill="#64748B">피부양자 소득 기준 (공적연금 전액)</text>
+<rect x="778.0" y="459.0" width="136.0" height="40" rx="20" fill="#ECFDF5" stroke="#059669" stroke-opacity=".18"/><text x="846.0" y="486.0" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">재산 5.4억</text><rect x="924.0" y="459.0" width="180.0" height="40" rx="20" fill="#ECFDF5" stroke="#059669" stroke-opacity=".18"/><text x="1014.0" y="486.0" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">점수당 211.5원</text><rect x="920.0" y="507.0" width="184.0" height="40" rx="20" fill="#ECFDF5" stroke="#059669" stroke-opacity=".18"/><text x="1012.0" y="534.0" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">임의계속 36개월</text>
+
+<!-- footer note -->
+<text x="1136" y="604" text-anchor="end" font-size="16" font-weight="500" fill="#94A3B8">2026. 12. 기준 · 부자연구소</text>
+</svg>

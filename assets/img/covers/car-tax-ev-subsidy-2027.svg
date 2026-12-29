@@ -31,7 +31,7 @@
 
 <!-- headline & sub -->
 <text x="64" y="280" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">2027 자동차세 연납·취득세</text><text x="64" y="354" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">전기차 보조금 총정리</text>
-<text x="64" y="410" font-size="25" font-weight="500" fill="#475569">연납 4.58% · 전기차 취득세 90만(본회의 전) · 개소세 200만 · 보조금 43만 대</text>
+<text x="64" y="410" font-size="25" font-weight="500" fill="#475569">연납 4.58% · 전기차 취득세 90만(12.29 통과) · 개소세 200만 · 보조금 43만 대</text>
 
 <!-- stat panel -->
 <rect x="64" y="438" width="1072" height="130" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>

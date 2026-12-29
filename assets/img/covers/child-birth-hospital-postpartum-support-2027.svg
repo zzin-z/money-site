@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="2027년 임신·출산·산후 지원 완벽 가이드 인포그래픽 — 임신·출산 진료비 100만 원, 아이맞이지원금 첫째 1,000만 원, 산모신생아 건강관리 표준 10일 1,512,000원">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#F1F5FB"/>
+  </linearGradient>
+  <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#059669"/>
+    <stop offset="1" stop-color="#34D399"/>
+  </linearGradient>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.4" fill="#0F172A" fill-opacity=".055"/>
+  </pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="1170" cy="-40" r="330" fill="#059669" fill-opacity=".09"/>
+<circle cx="1150" cy="600" r="240" fill="#059669" fill-opacity=".06"/>
+<rect x="0" y="0" width="14" height="630" fill="url(#mark)"/>
+
+<!-- brand -->
+<rect x="64" y="50" width="46" height="46" rx="13" fill="url(#mark)"/>
+<text x="87" y="82" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF">₩</text>
+<text x="124" y="72" font-size="25" font-weight="800" fill="#0F172A" letter-spacing="-0.5">부자연구소</text>
+<text x="124" y="94" font-size="15" font-weight="600" fill="#64748B">2027 돈 계산기 · 가이드</text>
+<text x="1136" y="82" text-anchor="end" font-size="19" font-weight="600" fill="#94A3B8">donhaja.com</text>
+
+<!-- eyebrow -->
+<rect x="64" y="142" width="253.6" height="44" rx="22" fill="#ECFDF5" stroke="#059669" stroke-opacity=".16"/>
+<text x="190.8" y="171" text-anchor="middle" font-size="22" font-weight="700" fill="#047857" letter-spacing=".5">임신·출산·산후 2027</text>
+
+<!-- headline & sub -->
+<text x="64" y="270" font-size="54" font-weight="800" fill="#0F172A" letter-spacing="-1.5">2027년 임신·출산·산후 지원</text><text x="64" y="332" font-size="54" font-weight="800" fill="#0F172A" letter-spacing="-1.5">진료비 100만·아이맞이지원금·산후조리비</text>
+<text x="64" y="388" font-size="25" font-weight="500" fill="#475569">진료비 100만·쌍둥이 200만 · 아이맞이지원금 1,000만 · 산모신생아 10일 1,512,000원</text>
+
+<!-- stat panel -->
+<rect x="64" y="438" width="1072" height="130" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="96" y="505.9" font-size="58" font-weight="800" fill="#059669" letter-spacing="-1.5">100만 원</text>
+<text x="96" y="535.9" font-size="21" font-weight="600" fill="#64748B">임신 1회당 진료비 바우처 (다태아 태아당 100만·분만취약지 +20만)</text>
+<rect x="707.0" y="459.0" width="223.0" height="40" rx="20" fill="#ECFDF5" stroke="#059669" stroke-opacity=".18"/><text x="818.5" y="486.0" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">산후조리 100~150만</text><rect x="940.0" y="459.0" width="164.0" height="40" rx="20" fill="#ECFDF5" stroke="#059669" stroke-opacity=".18"/><text x="1022.0" y="486.0" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">출산휴가 90일</text><rect x="862.0" y="507.0" width="242.0" height="40" rx="20" fill="#ECFDF5" stroke="#059669" stroke-opacity=".18"/><text x="983.0" y="534.0" text-anchor="middle" font-size="20" font-weight="700" fill="#047857">고용보험 미적용 150만</text>
+
+<!-- footer note -->
+<text x="1136" y="604" text-anchor="end" font-size="16" font-weight="500" fill="#94A3B8">2026. 12. 기준 · 부자연구소</text>
+</svg>

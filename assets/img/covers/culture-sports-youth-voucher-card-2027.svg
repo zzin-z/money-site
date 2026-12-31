@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="2027년 문화누리카드·청년문화패스·스포츠강좌이용권·평생교육이용권 완벽 가이드 인포그래픽 — 문화누리카드 최대 21만 원, 청년문화패스 19~34세, 2026.12.31 기준">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#F1F5FB"/>
+  </linearGradient>
+  <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0284C7"/>
+    <stop offset="1" stop-color="#38BDF8"/>
+  </linearGradient>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.4" fill="#0F172A" fill-opacity=".055"/>
+  </pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<rect width="1200" height="630" fill="url(#dots)"/>
+<circle cx="1170" cy="-40" r="330" fill="#0284C7" fill-opacity=".09"/>
+<circle cx="1150" cy="600" r="240" fill="#0284C7" fill-opacity=".06"/>
+<rect x="0" y="0" width="14" height="630" fill="url(#mark)"/>
+
+<!-- brand -->
+<rect x="64" y="50" width="46" height="46" rx="13" fill="url(#mark)"/>
+<text x="87" y="82" text-anchor="middle" font-size="26" font-weight="800" fill="#FFFFFF">₩</text>
+<text x="124" y="72" font-size="25" font-weight="800" fill="#0F172A" letter-spacing="-0.5">부자연구소</text>
+<text x="124" y="94" font-size="15" font-weight="600" fill="#64748B">2027 돈 계산기 · 가이드</text>
+<text x="1136" y="82" text-anchor="end" font-size="19" font-weight="600" fill="#94A3B8">donhaja.com</text>
+
+<!-- eyebrow -->
+<rect x="64" y="142" width="507.7" height="44" rx="22" fill="#F0F9FF" stroke="#0284C7" stroke-opacity=".16"/>
+<text x="317.9" y="171" text-anchor="middle" font-size="22" font-weight="700" fill="#0369A1" letter-spacing=".5">문화누리·청년문화패스·스포츠·평생교육 2027</text>
+
+<!-- headline & sub -->
+<text x="64" y="280" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">2027 문화누리카드·청년문화패스</text><text x="64" y="354" font-size="64" font-weight="800" fill="#0F172A" letter-spacing="-1.5">스포츠강좌·평생교육이용권</text>
+<text x="64" y="410" font-size="25" font-weight="500" fill="#475569">문화누리 21만 · 청년문화패스 19~34세 · 스포츠강좌 월 10.5·11만 · 평생교육 35만</text>
+
+<!-- stat panel -->
+<rect x="64" y="438" width="1072" height="130" rx="24" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="96" y="505.9" font-size="58" font-weight="800" fill="#0284C7" letter-spacing="-1.5">21만 원</text>
+<text x="96" y="535.9" font-size="21" font-weight="600" fill="#64748B">문화누리카드 최대 지원 (기본 15만+1만+인구감소 5만)</text>
+<rect x="655.0" y="483.0" width="128.0" height="40" rx="20" fill="#F0F9FF" stroke="#0284C7" stroke-opacity=".18"/><text x="719.0" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0369A1">신청 1.28</text><rect x="793.0" y="483.0" width="188.0" height="40" rx="20" fill="#F0F9FF" stroke="#0284C7" stroke-opacity=".18"/><text x="887.0" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0369A1">자동재충전 1.15</text><rect x="991.0" y="483.0" width="113.0" height="40" rx="20" fill="#F0F9FF" stroke="#0284C7" stroke-opacity=".18"/><text x="1047.5" y="510.0" text-anchor="middle" font-size="20" font-weight="700" fill="#0369A1">19~34세</text>
+
+<!-- footer note -->
+<text x="1136" y="604" text-anchor="end" font-size="16" font-weight="500" fill="#94A3B8">2026. 12. 기준 · 부자연구소</text>
+</svg>
